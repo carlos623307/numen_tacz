@@ -15,8 +15,8 @@ gradle-app.setting
 
 # ---------------- 2. 日志（构建日志也在内） ----------------
 *.log
-logs/
-crash-reports/
+/logs/
+/crash-reports/
 
 # ---------------- 3. IDE / 编辑器 / 系统垃圾 ----------------
 .idea/
@@ -39,12 +39,18 @@ numen-tacz/libs/*.jar
 
 # ---------------- 5. 运行时 / 玩家配置（可能含 API Key，绝对不要提交） ----------------
 # Numen 把 provider 的 api_key 明文存在 config/numen/providers.json
-config/
-saves/
+# 注意：目录必须用前导 / 锚定到仓库根目录！
+# 否则会连 Java 包 com/carlos/numen_tacz/config/ 一起忽略（2026-12-06 实际踩过：
+# TaczConfig.java 因此没进第一个 commit，仓库无法编译）。
+/config/
+/saves/
+/providers.json
+/*.providers.json
+/options.txt
+/usercache.json
+
+# 兜底：任何层级的同名密钥文件（不匹配源码目录）
 providers.json
-*.providers.json
-options.txt
-usercache.json
 
 # ---------------- 6. 内部研究资料（反编译/解包/探针；第三方版权） ----------------
 /_api/

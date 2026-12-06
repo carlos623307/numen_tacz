@@ -75,6 +75,9 @@
 
 ## 🚀 安装
 
+> 📥 **不想自己构建？** 到 [**Releases**](https://github.com/carlos623307/numen_tacz/releases/latest) 直接下载
+> `numen_tacz-0.1.0.jar`（需要自己在 `mods/` 里装好 Numen 与 TACZ）。
+
 1. 用 Forge `1.20.1-47.4.20`（或 ≥47 的同版本线）启动一次游戏，确保 `mods/` 目录存在。
 2. 把 **Numen**、**TACZ** 放进 `mods/`。
 3. 把本模组 `numen_tacz-0.1.0.jar` 放进 `mods/`。
