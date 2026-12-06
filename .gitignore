@@ -67,8 +67,12 @@ providers.json
 /_regression_*.sha256
 /_selftest/
 
-# ---------------- 8. 根目录的第三方 jar（不分发） ----------------
-/*.jar
+# ---------------- 8. jar / 字节码（第三方 jar 不分发；只放行 Gradle wrapper） ----------------
+# 任何层级的 jar 都不入库（Numen / TACZ / 根目录的整合包 jar）
+*.jar
+# 唯一例外：Gradle Wrapper 自带的启动器（官方约定要提交，否则 clone 后没有 gradlew）
+# 用 ** 是因为 wrapper 在 numen-tacz/gradle/wrapper/，而仓库根目录在外层
+!**/gradle/wrapper/gradle-wrapper.jar
 *.class
 
 # ---------------- 9. 本地/临时文件 ----------------

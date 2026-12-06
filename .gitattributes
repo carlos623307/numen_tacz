@@ -16,8 +16,11 @@
 
 # Windows 脚本必须 CRLF
 *.bat       text eol=crlf
-*.ps1       text eol=crlf
 *.cmd       text eol=crlf
+
+# Unix 脚本必须 LF（否则 Linux/macOS 上 ./gradlew 会报 $'\r': command not found）
+gradlew     text eol=lf
+*.sh        text eol=lf
 
 # 二进制：不要做任何换行转换
 *.png       binary
