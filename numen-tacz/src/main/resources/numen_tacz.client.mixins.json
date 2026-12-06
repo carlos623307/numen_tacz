@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.carlos.numen_tacz.mixin.client",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ChatLinesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

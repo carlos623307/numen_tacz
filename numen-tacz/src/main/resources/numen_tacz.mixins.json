@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.carlos.numen_tacz.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AbstractCompanionTaskMixin",
+    "AttackCompanionTaskMixin",
+    "AttackPlanMixin",
+    "DispatcherSafetyMixin",
+    "FleeChainMixin",
+    "GateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,72 @@
+# ============================================================
+#  numen-tacz · 开源仓库忽略规则
+#  仓库根目录 = 放 icon.png 的这一层（里面包含 numen-tacz/ 子目录）
+#  原则：只上传「我们自己的源码 + 玩家文档 + 图标」，其余一律不入库
+# ============================================================
+
+# ---------------- 1. 构建产物 / 缓存 ----------------
+build/
+out/
+bin/
+target/
+.gradle/
+.gradle-home/
+gradle-app.setting
+
+# ---------------- 2. 日志（构建日志也在内） ----------------
+*.log
+logs/
+crash-reports/
+
+# ---------------- 3. IDE / 编辑器 / 系统垃圾 ----------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---------------- 4. 本地第三方依赖（版权 + 体积，绝不入库） ----------------
+# libs/ 里的 3 个 jar 只用于编译，运行时由玩家自己安装的 Numen / TACZ 提供
+numen-tacz/libs/*.jar
+!numen-tacz/libs/README.md
+
+# ---------------- 5. 运行时 / 玩家配置（可能含 API Key，绝对不要提交） ----------------
+# Numen 把 provider 的 api_key 明文存在 config/numen/providers.json
+config/
+saves/
+providers.json
+*.providers.json
+options.txt
+usercache.json
+
+# ---------------- 6. 内部研究资料（反编译/解包/探针；第三方版权） ----------------
+/_api/
+/_src/
+/_extract/
+/_probe/
+/probe/
+
+# ---------------- 7. 内部开发日志（含本机绝对路径 / Windows 用户名，不建议公开） ----------------
+/HANDOFF.md
+/numen-tacz/TODO.md
+/numen-tacz/PHASE2.md
+/Numen-AI-结构分析与枪械改造方案.md
+/_regression_*.sha256
+/_selftest/
+
+# ---------------- 8. 根目录的第三方 jar（不分发） ----------------
+/*.jar
+*.class
+
+# ---------------- 9. 本地/临时文件 ----------------
+*.bak
+*.tmp
+*.orig
+*.rej

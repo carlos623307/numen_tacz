@@ -1,0 +1,51 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "numen_tacz"
+version = "0.1.0"
+displayName = "Numen x TACZ"
+authors = "carlos"
+description = '''
+让「言出法随」的 AI 同伴会用「永恒枪械工坊：零」的枪：
+自动掏枪、瞄准、开火、换弹，并在提示词里看见弹匣与备弹。
+'''
+
+[[dependencies.numen_tacz]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.numen_tacz]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.numen_tacz]]
+modId = "numen"
+mandatory = true
+versionRange = "[0.1.4.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.numen_tacz]]
+modId = "numen_api"
+mandatory = true
+versionRange = "[0.1.4.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.numen_tacz]]
+modId = "tacz"
+mandatory = true
+versionRange = "[1.1.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# 注意：Forge 1.20.1 不解析 mods.toml 的 [[mixins]]。
+# Mixin 配置由 MANIFEST.MF 的 MixinConfigs 属性注册，见 build.gradle 的 jar.manifest。

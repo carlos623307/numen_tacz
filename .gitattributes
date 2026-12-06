@@ -1,0 +1,30 @@
+# 统一换行，避免 Windows / macOS 协作时整文件 diff
+* text=auto
+
+# 源码与配置：仓库内一律 LF
+*.java      text eol=lf
+*.gradle    text eol=lf
+*.properties text eol=lf
+*.json      text eol=lf
+*.toml      text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.mcmeta    text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+
+# Windows 脚本必须 CRLF
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+*.cmd       text eol=crlf
+
+# 二进制：不要做任何换行转换
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.jar       binary
+*.class     binary
+*.dat       binary
+*.zip       binary

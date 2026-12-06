@@ -1,0 +1,60 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.54,6.1)'
+}
+
+version = '0.1.0'
+group = 'com.carlos.numen_tacz'
+
+base {
+    archivesName = 'numen_tacz'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+minecraft {
+    // 只编译，不跑 runClient：测试直接把 jar 丢进整合包，和真实 65 个 mod 一起跑
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+
+    // Mixin 注解（运行时由 Forge 自带）
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+
+    // 只用于编译；运行时由整合包自己提供同名类。绝不打包进成品 jar。
+    compileOnly files(
+            'libs/numen-forge-1.20.1-0.1.4.1-all.jar',
+            'libs/numen_api-0.1.4.1.jar',
+            'libs/tacz-1.20.1-1.1.8-hotfix.jar'
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'numen_tacz',
+                'Specification-Vendor'    : 'carlos',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'carlos',
+                // Forge 1.20.1 不解析 mods.toml 的 [[mixins]]：
+                // Mixin 配置必须通过 MANIFEST 的 MixinConfigs 属性注册（numen 本体也是这么做的）
+                // 第二个配置只有 client 段（聊天栏硬闸口），专用服务器不会加载它
+                'MixinConfigs'            : 'numen_tacz.mixins.json,numen_tacz.client.mixins.json'
+        ])
+    }
+}
